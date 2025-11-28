@@ -1,0 +1,83 @@
+This is the PhpprintIPP project, started in 2002 in PHP5
+
+it implements an IPP client (Internet Printing Protocol as defined by 
+RFC2910/RFC2911 and today RFC8011). It handles as well ipp1/1 as ipp1/0
+for parallel printers RJ45 print servers adapters comptability 
+(and "it worked, really", with that kind of servers to handle pre-printed 
+multiple-fold (multi-pli) forms with "des imprimantes à aiguilles"),
+
+There is a tiny client with only printing capability, and through
+a collection of compatibility files you adding capabilities that can
+handles progressively (almost) all CUPS server oêrations.
+
+My server architecture was an Apache-mod-php5+PostgreSQL+CUPS server and
+a "serveur secours" to handle a database of standard to military grade 
+informatic, and military telecommunications from MX, telephones, radio HF,
+UHF relay, satcom, etc.
+
+Material we carried all over the world at "Groupe de Télécommunications 10.800"
+aka GT10.800 stationned at Orléans, France (French Air Army).
+
+I started from 2 "databases" to merge : 
+
+* a single-table designed "database" with 
+  a fancy form designed on Microsoft Access97 the main user
+  absolutely want's I copy all functionnnality before to accept
+  to start to work with (I designed the database as 3 main tables : Type of material
+  (reference), materials (items) and position (where is positionned the materiel: 
+  operation and lieu) ; and numerous "tables of choice", eg for "lieu" and "operation"
+  with some tools to edit a choice "at once" and "merge choices". 3 main tables
+  was my limit of complexity...). Obviously, my first design was tables of material
+  and not an all-in-one form with one item at once...
+
+  My first work to inject data was to delete any accent and turn all to uppercase,
+  and furnished numerous "merge tools" the users never used...
+
+* later (at my surprise), the "telecom" worked with a fully-featured appliance
+  designed with... Microsoft Excel97. Data extraction was a true nightmare, worse
+  than with the Access appliance, and *they worked with data "in quantity", eg
+  for meters of cables of a bobine left, so my code bagan to be... a little
+  fancy and huge :)
+
+* As a design feature, "for compatibility when we'll have to switch from an
+  database engine to another", triggers were not allowed, so *all the logic
+  was in  PHP*, with BEGIN and COMMIT/ROLLBACK (and just pray, man...).
+ 
+
+prefered format for other files I produced (listings, forms dedicated to the unit
+and not the Air Army) was PDF, I generated also with historic "fpdf" class.
+
+The databased worked for years, while I stopping developpement "by special order,
+in order the users will accept better a new version".
+
+The new version by a 4 guys team aborted once with memory excedeed despite of more than 
+25mB allowed to max PHP memory size and 2 minutes waits. An Object Framework I forget 
+the name while in develeoppement I constantly said "just try with existing data"...
+
+So, a couple of years later, a 3 or 4 guys team with good skills in WinDev/WebDev
+(that's they learned at French Air Army) started a new project, (with also specially
+in charge of data a guy I apologise again today for never doing the data consolidation).
+It took more than one year, but really taken the users replies to the today-use. Because
+there were also views and pre-positionment from the "bureau OPS" (a lieu in charge to
+program our operations) I poorly designed. That was really a distributed system I
+never accept to designed as "Système expert" because I didn't have the programming skills.
+
+Developpement on that version taken more than 1 and a half year, and fully benefits from
+the RAD and the good programming skills of my colleagues. While I don't know if it will
+resists from a major crash (never experienced with my application, I extracted database
+and photos tarball twice a day then put with sftp on the second server, plus the daily 
+tape. An interruption of service was expected in case of crash, but It was SURE).
+
+GT10800 do not longer exists since 2013, It has been replaces at least twice with
+a major regroupment at Évreux, France, and last name I know of what is now an "Escadre"
+is EAC2P (don't know the extended name, sorry), with a plain Colonel heads.
+
+I rest since 2013, with 30 years, 6 month and 24 days service and the rank of Adjudant 
+(Nato OR8).
+
+Today I restart code with Grok AI, and after corrections to "numbers handling" which
+never worked well due to my use of ord + byte shifting, and the https which
+don't works for years (after CUPS1.1 tls connexion dis=d'nt work), I'm please
+to switch to an entire new code designed after the RFC files themselves to
+keep the code clear!
+
