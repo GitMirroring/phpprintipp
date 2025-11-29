@@ -1,0 +1,16 @@
+# 1. Nettoyage propre (le grand classique)
+find /var/tmp /tmp -depth \( -name "*~" -o -name "*.tmp" -o -name "*.bak" \) -print -delete
+
+# 2. Durcissement web (chmod sécurisé)
+find /var/www -type d -exec chmod 750 {} +
+find /var/www -type f -exec chmod 640 {} +
+find /var/www -type f -name "*.php" -exec chmod 640 {} +
+
+# 3. Suppression sécurisée de __pycache__
+find . -type d -name "__pycache__" -prune -exec rm -rf {} +
+
+# 4. Fichiers modifiés il y a plus de 90 jours (archives)
+find /backup -type f -mtime +90 -print -delete
+
+# 5. Tout trouver sauf un sous-répertoire (ex. node_modules)
+find . -path ./node_modules -prune -o -name "*.js" -print

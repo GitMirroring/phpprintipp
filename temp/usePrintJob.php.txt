@@ -1,0 +1,44 @@
+<?php
+require 'TinyPrintIPP.php';
+
+
+
+$options = [
+    'copies'          => 3,
+    'sides'           => 'two-sided-long-edge',
+    'media'           => 'A4',
+    'print-quality'   => 'draft',
+    'compression'     => 'gzip'   // si gzip=true dans le constructeur
+];
+
+
+
+// 1. Impression locale simple (CUPS standard)
+$ipp = new IPPprintOnly('PDF');
+$ipp->printJob('/home/thomas/mon_fichier.pdf');
+
+// 2. Impression distante + auth Digest SHA-256 + gzip
+$ipp = new IPPprintOnly(
+    printer:      'HP_Color',
+    host:         '192.168.1.50',
+    port:         631,
+    user:         'thomas',
+    pass:         'monpass',
+    auth:         'digest-sha256',
+    allowChunked: false,   // obligatoire vieux CUPS
+    gzip:         true
+);
+$ipp->printJob('/home/thomas/gros_rapport_150Mo.pdf’,,$options);
+
+// 3. IPP 2.0 + auth Basic + fallback lp
+$ipp = new IPPprintOnly(
+    printer:      'Brother_HL',
+    host:         '10.0.0.20',
+    versionMajor: 2,
+    versionMinor: 0,
+    user:         'admin',
+    pass:         'secret',
+    auth:         'basic'
+);
+$ipp->printJob('/tmp/scan.pdf');   // si IPP échoue → lance automatiquement lp -d Brother_HL
+
