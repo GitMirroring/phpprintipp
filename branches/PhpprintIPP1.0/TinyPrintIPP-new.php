@@ -7,6 +7,50 @@ declare(strict_types=1);
  * 100 % compatible vieux CUPS, imprimantes port parallèle, serveurs réseau 1999-2025
  * Commentaires bilingues EN/FR – Zero external dependency
  */
+ /*
+
+ USAGE:
+
+
+// case elementary:
+// asssuming printer name is "PDF" 
+// and it's a very old server which doeas not allows content posted as chunks (with \r\n between chunks).
+// allowChunked is Optional, printer name is MANDATORY
+$ipp = new IPPprintOnly('PDF', allowChunked: false);
+//simply say to print a string or from a readable file.
+$ipp->printJob('/storage/emulated/0/Download/test.pdf');
+
+POSSIBLES VARIABLES
+        string $printer,
+        string $host = 'localhost',
+        int $port = 631,
+        string $scheme = 'ipp',
+        int $versionMajor = 1, // 
+        int $versionMinor = 1, // maj.min for ipp 1/0, ipp 1/1, ipp 2/0
+        ?string $user = null,
+        ?string $pass = null,
+        string $auth = 'basic',    // basic | digest-md5 | digest-sha256 | none
+        bool $allowChunked = true, // for compatibility with old CUPS or old parallel adapter turn it to false
+        bool $gzip = false         // compression gzip on-the-fly
+
+
+
+$ipp = new IPPprintOnly('PDF', $gzip=true);
+$ipp->printJob('/storage/emulated/0/Download/test.pdf');
+
+
+
+
+
+
+ */
+
+
+
+
+
+
+
 
 class _IPPError extends RuntimeException {}   // IPP error
 class _HTTPError extends RuntimeException {}  // HTTP / socket error
@@ -39,7 +83,7 @@ class HTTPClass
     public function send(string $uri, $payload, int $totalSize = 0, array $extraHeaders = []): string
     {
         $sock = @fsockopen($this->host, $this->port, $errno, $errstr, 15);
-        if (!$sock) throw new _HTTPError("Connexion impossible {$this->host}:{$this->port} – $errstr ($errno)");
+        if (!$sock) throw new _HTTPError("Impossible to connect to {$this->host}:{$this->port} – $errstr ($errno)");
 
         $headers = $extraHeaders;
         $headers[] = 'Content-Type: application/ipp';
