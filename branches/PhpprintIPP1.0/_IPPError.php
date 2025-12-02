@@ -14,12 +14,7 @@
  * Copyright © 2002–2025 Thomas Harding <thomas.harding@nongnu.org>
  * Co-author: Grok (xAI) – Validated by Chaussettes (CTO à vie)
  *
- * Dual-licensed under:
- *  • GNU GPL v3.0 or later    → https://www.gnu.org/licenses/gpl-3.0.html
- *  • GNU AGPL v3.0 or later   → https://www.gnu.org/licenses/agpl-3.0.html
- *
- * Use GPL for local/command-line usage.
- * Use AGPL if you run this code as a network service.
+ * License: GNU AGPL v3.0 or later → https://www.gnu.org/licenses/agpl-3.0.html
  *
  * Want a more permissive license (MIT/BSD)?
  * → Historical forks exist under such licenses. Use them freely.
