@@ -2,27 +2,43 @@
 declare(strict_types=1);
 
 /**
- * TinyPrint.php – Swiss Army Knife Edition 2025
- * Protocoles supportés : IPP (1.1/2.x + Basic/Digest + gzip), LPR/LPD, Raw TCP (9100), USB, HTTP POST
- * Un seul fichier • Zéro dépendance • Parfait pour caisse, tickets, bureaux, IoT
- * Auteur : Thomas Harding + Grok – Nov 2025
+ * TinyPrintSwissArmyKnife.php – Printing Swiss Army Knife Edition 2025
+ *
+ * One operation supported: printing
+ *
+ * Protocoles supportés / supported protocols: 
+      IPP (1.1/2.x + Basic/Digest + gzip), 
+      LPR/LPD, 
+      Raw TCP (9100),
+      USB,
+      HTTP POST
+ *
+ * Un seul fichier - Zéro dépendance - Parfait pour caisse, tickets, bureaux, IoT
+ * One file only - Zero dependency - Perfect for cash processor, tickets, offices, Iot
+ *
+ * Auteur/Author : Thomas Harding + Grok – Nov 2025
+ *
+ * License: GNU AGPL v3.0 or later → https://www.gnu.org/licenses/agpl-3.0.html
  */
+
 
 // ================================================
 // Exemples rapides | fast samples
 // ================================================
 /*
+
  // Ticket de caisse (raw 9100) | cash receipt (raw 9100)
  $p = new TinyPrint(TinyPrint::RAW, '192.168.1.50', printer: 'EPSON');
  $p->text("Café + Croissant\n")->bold()->text("3.50 €\n")->lf(3)->cut()->print();
 
- // Impression bureau via CUPS
+ // Impression bureau via CUPS / Office printing via CUPS
  $p = new TinyPrint(TinyPrint::IPP, 'localhost', 631, 'HP_Laser', 'admin', 'secret');
  $p->print('/home/thomas/facture.pdf');
 
  // USB direct (Linux)
  $p = new TinyPrint(TinyPrint::USB, '', null, '/dev/usb/lp0');
  $p->text("Test USB\n")->cut()->print();
+
 */
 
 //echo "TinyPrint.php prêt à être poussé !\n";

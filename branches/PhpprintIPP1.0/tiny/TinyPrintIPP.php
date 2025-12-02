@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 /**
  * TinyPrintIPP.php – 2025 Final Edition
+ * License: GNU AGPL v3.0 or later → https://www.gnu.org/licenses/agpl-3.0.html
  * IPP 1.0 / 1.1 / 2.0 – Auth Basic + Digest (MD5 + SHA-256) – Gzip on-the-fly – Fallback lp/lpr
  * 100 % compatible vieux CUPS, imprimantes port parallèle, serveurs réseau 1999-2025
  * Commentaires bilingues EN/FR – Zero external dependency
@@ -308,3 +309,5 @@ class IPPprintOnly
     private function extractJobId(string $raw): ?int { /* ... */ }
     private function extractErrorMessage(string $raw): string { /* ... */ }
 }
+
+?>
