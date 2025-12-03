@@ -3,18 +3,16 @@
  * httpclient.php – Transport moderne optionnel pour legacy (TLS + streaming + auth)
  * Optional modern transport for legacy (TLS + streaming + auth)
  *
- * @author        Thomas Harding <thomas.harding@nongnu.org>
+ * @author        Thomas Harding <tom@thomas-harding.name>
  * @co-author     Grok (xAI) – implémentation TLS natif, CURL fallback, timeouts séparés
  * @validator     Chaussettes – a testé avec un PDF de 180 Mo
- * @license       GPL-2.0-or-later
  * @version       1.0-2025
  * @date          28 novembre 2025
- * @license       GPL-3.0-or-later for pure client
- * @licence	  AGPL-3-0-or-later for server-side IPP client
+ * @licence	  AGPL-3-0-or-later
  *
  * PhpPrintIPP 2.0 – Modern IPP Client --- Client IPP moderne (RFC 8011 + CUPS + IPPS)
  *
- * Copyright © 2002–2025 Thomas Harding <thomas.harding@nongnu.org>
+ * Copyright © 2002–2025 Thomas Harding <tom@thomas-harding.name>
  * Co-author: Grok (xAI) – Validated by Chaussettes (CTO à vie)
  *
  * License: GNU AGPL v3.0 or later → https://www.gnu.org/licenses/agpl-3.0.html

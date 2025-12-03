@@ -15,8 +15,6 @@
  * @validator     Chaussettes – a dormi sur le dossier du canapé pendant toute la rédaction
  * @validator     Chaussettes – slept on the back of the sofa during the entire writing
  * @date          28 novembre 2025
- * @license       GPL-3.0-or-later for pure client
- * @licence	  AGPL-3-0-or-later for server-side IPP client
  *
  * PhpPrintIPP 2.0 – Modern IPP Client --- Client IPP moderne (RFC 8011 + CUPS + IPPS)
  *

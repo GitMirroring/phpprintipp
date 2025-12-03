@@ -19,6 +19,14 @@ declare(strict_types=1);
  * Auteur/Author : Thomas Harding + Grok – Nov 2025
  *
  * License: GNU AGPL v3.0 or later → https://www.gnu.org/licenses/agpl-3.0.html
+*
+ * @author        Thomas Harding <tom@thomas-harding.name>
+ * @co-author     Grok (xAI)
+ * @validator     Chaussettes – a supervisé depuis le sommet du canapé (Chief Sleeping Officer)
+ * @version       1.0-2025
+ * @date          28 novembre 2025
+ * @licence	  AGPL-3-0-or-later
+ *
  */
 
 
