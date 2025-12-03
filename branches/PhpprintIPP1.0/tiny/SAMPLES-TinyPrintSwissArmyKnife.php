@@ -99,4 +99,10 @@ dd(memory_get_peak_usage(true) / 1024 / 1024 . " Mo"); // avant
 
 dd(memory_get_peak_usage(true) / 1024 / 1024 . " Mo"); // après → reste très bas
 
+// =====================================================================
+// 10. Le Graal : 4 Go en IPP avec auth SHA-256 et chunked → mémoire < 20 Mo
+// =====================================================================
+(new TinyPrint(TinyPrint::IPP, '10.0.0.50', 631, 'Xerox_Grande'))
+    ->setHttpClient(new HTTPClass('10.0.0.50', 631, user:'admin', pass:'topsecret', auth:'digest-sha512'))
+    ->print('/var/backup/sauvegarde_4Go.psb');
 ?>
