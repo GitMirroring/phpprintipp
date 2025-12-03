@@ -1,0 +1,12 @@
+Conseils pros pour 2025
+
+Gros fichiers : Toujours print('/chemin/fichier') → streaming auto, RAM stable même pour 10Go.
+
+Erreurs : Wrap dans try/catch TinyPrintException pour fallback (ex: IPP → RAW).
+
+ESC/POS extra : Ajoute barcode('123456', type: 'CODE128') pour codes-barres.
+
+Libusb : Installe pecl install libusb si fallback USB needed (rare).
+
+Test : Lance php exemple_avance.php → Vérifie Wireshark pour chunked/auth.
+
